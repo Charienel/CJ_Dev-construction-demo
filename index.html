@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CJ_Dev Construction — SteelRidge Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0F0F;
+  --surface:#181818;
+  --surface2:#222;
+  --accent:#F5A623;
+  --accent2:#D4891A;
+  --text:#F0EDE8;
+  --muted:#888;
+  --border:#2A2A2A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* GRID PATTERN */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(245,166,35,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,0.03) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0
+}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 60px;height:70px;
+  background:rgba(15,15,15,0.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border)
+}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-btn{font-family:'Barlow Condensed',sans-serif;background:var(--accent);color:#0F0F0F;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:10px 24px;transition:all 0.2s}
+.nav-btn:hover{background:var(--accent2)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:flex-end;
+  padding:0 60px 80px;position:relative;overflow:hidden
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#0F0F0F 0%,#1a1a0a 50%,#0F0F0F 100%);
+  z-index:0
+}
+.hero-accent-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
+.hero-num{
+  position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  font-family:'Barlow Condensed',sans-serif;font-size:260px;font-weight:800;
+  color:rgba(245,166,35,0.04);line-height:1;letter-spacing:-0.02em;
+  pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:24px
+}
+.hero-tag::before{content:'';width:32px;height:2px;background:var(--accent)}
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:clamp(60px,8vw,110px);line-height:0.9;
+  text-transform:uppercase;letter-spacing:-0.01em;margin-bottom:24px
+}
+.hero h1 .yellow{color:var(--accent)}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.8;max-width:480px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.btn-main{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  background:var(--accent);color:#0F0F0F;padding:14px 32px;
+  transition:all 0.2s
+}
+.btn-main:hover{background:var(--accent2)}
+.btn-ghost{
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  border:1px solid var(--border);color:var(--muted);padding:14px 32px;
+  transition:all 0.2s
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{
+  position:absolute;right:60px;bottom:80px;z-index:1;
+  display:flex;gap:40px
+}
+.h-stat{text-align:right}
+.h-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:800;color:var(--accent);line-height:1}
+.h-stat-lbl{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+
+/* TICKER */
+.ticker{
+  background:var(--accent);padding:12px 0;overflow:hidden;
+  position:relative;z-index:1
+}
+.ticker-inner{
+  display:flex;gap:48px;animation:ticker 20s linear infinite;width:max-content
+}
+.ticker-item{
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;color:#0F0F0F;
+  display:flex;align-items:center;gap:16px;white-space:nowrap
+}
+.ticker-item::after{content:'◆';font-size:8px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:90px 60px;position:relative;z-index:1}
+.sec-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:12px;margin-bottom:12px
+}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--accent)}
+.sec-title{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:clamp(36px,4vw,58px);text-transform:uppercase;
+  margin-bottom:52px;line-height:0.95;letter-spacing:-0.01em
+}
+.sec-title .yellow{color:var(--accent)}
+
+/* SERVICES */
+.services-bg{background:var(--surface);position:relative;z-index:1}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.service-card{
+  background:var(--surface2);padding:36px 28px;
+  border-top:3px solid transparent;
+  transition:all 0.2s;cursor:pointer
+}
+.service-card:hover{border-top-color:var(--accent);background:#292929}
+.service-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;color:var(--accent);margin-bottom:16px}
+.service-icon{font-size:36px;margin-bottom:14px}
+.service-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px}
+.service-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:32px;position:relative;overflow:hidden;
+  transition:all 0.2s
+}
+.project-card:hover{border-color:var(--accent)}
+.project-card::before{
+  content:'';position:absolute;bottom:0;left:0;
+  width:100%;height:3px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s
+}
+.project-card:hover::before{transform:scaleX(1)}
+.project-icon{font-size:48px;margin-bottom:16px}
+.project-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;margin-bottom:8px;letter-spacing:0.04em}
+.project-type{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.project-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{border-top:2px solid var(--border);padding:24px 0;transition:border-color 0.2s}
+.why-card:hover{border-top-color:var(--accent)}
+.why-icon{font-size:28px;margin-bottom:12px}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px}
+.why-desc{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* CTA */
+.cta-section{
+  background:var(--accent);padding:80px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:32px;position:relative;z-index:1
+}
+.cta-section h2{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;text-transform:uppercase;color:#0F0F0F;line-height:1}
+.cta-section p{font-size:14px;color:rgba(15,15,15,0.7);margin-top:8px;max-width:360px}
+.cta-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;background:#0F0F0F;color:var(--accent);padding:16px 36px;transition:all 0.2s;white-space:nowrap}
+.cta-btn:hover{background:#1a1a1a}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;position:relative;z-index:1}
+.foot-logo{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em}
+.foot-logo span{color:var(--accent)}
+.foot-links{display:flex;gap:24px}
+.foot-links a{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.2s}
+.foot-links a:hover{color:var(--accent)}
+.foot-copy{font-size:11px;color:var(--border)}
+.built-by{background:#0a0a0a;color:rgba(255,255,255,0.3);text-align:center;padding:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;position:relative;z-index:1}
+.built-by a{color:var(--accent);text-decoration:none}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:100px 20px 60px}
+  .hero-num{display:none}
+  .hero-stats{position:static;margin-top:32px;justify-content:flex-start}
+  .section{padding:60px 20px}
+  .services-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .cta-section{padding:48px 20px;flex-direction:column;align-items:flex-start}
+  footer{padding:36px 20px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Steel<span>Ridge</span> Builders</div>
+  <div class="nav-links">
+    <a href="#">Services</a><a href="#">Projects</a><a href="#">About</a><a href="#">Contact</a>
+  </div>
+  <a class="nav-btn" href="#">Get Free Quote</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent-bar"></div>
+  <div class="hero-num">25</div>
+  <div class="hero-content">
+    <div class="hero-tag">Licensed & Insured General Contractors</div>
+    <h1>We <span class="yellow">Build</span><br>What Others<br>Dream Of</h1>
+    <p class="hero-sub">From ground-up commercial construction to full residential remodels — SteelRidge delivers projects on time, on budget, and built to last decades.</p>
+    <div class="hero-actions">
+      <a class="btn-main" href="#">Get Free Quote</a>
+      <a class="btn-ghost" href="#">View Projects</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat"><div class="h-stat-num">500+</div><div class="h-stat-lbl">Projects Completed</div></div>
+    <div class="h-stat"><div class="h-stat-num">25</div><div class="h-stat-lbl">Years Experience</div></div>
+    <div class="h-stat"><div class="h-stat-num">100%</div><div class="h-stat-lbl">Client Satisfaction</div></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Commercial Construction</span>
+    <span class="ticker-item">Residential Remodels</span>
+    <span class="ticker-item">Foundation Works</span>
+    <span class="ticker-item">Steel Structures</span>
+    <span class="ticker-item">Project Management</span>
+    <span class="ticker-item">Licensed & Insured</span>
+    <span class="ticker-item">Commercial Construction</span>
+    <span class="ticker-item">Residential Remodels</span>
+    <span class="ticker-item">Foundation Works</span>
+    <span class="ticker-item">Steel Structures</span>
+    <span class="ticker-item">Project Management</span>
+    <span class="ticker-item">Licensed & Insured</span>
+  </div>
+</div>
+
+<div class="services-bg">
+<section class="section">
+  <div class="sec-eyebrow">What We Do</div>
+  <div class="sec-title">Our <span class="yellow">Services</span></div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-num">01</div><div class="service-icon">🏗️</div><div class="service-name">Commercial Construction</div><div class="service-desc">Office buildings, warehouses, retail spaces, and industrial facilities built to exact specifications.</div></div>
+    <div class="service-card"><div class="service-num">02</div><div class="service-icon">🏠</div><div class="service-name">Residential Build & Remodel</div><div class="service-desc">Custom homes, additions, kitchen and bathroom renovations, and full interior transformations.</div></div>
+    <div class="service-card"><div class="service-num">03</div><div class="service-icon">🏢</div><div class="service-name">Structural Steel Works</div><div class="service-desc">Engineered steel frameworks, mezzanines, and structural reinforcements for any scale of project.</div></div>
+    <div class="service-card"><div class="service-num">04</div><div class="service-icon">🔨</div><div class="service-name">Foundation & Groundworks</div><div class="service-desc">Site preparation, excavation, foundation laying, and concrete works done right the first time.</div></div>
+    <div class="service-card"><div class="service-num">05</div><div class="service-icon">📐</div><div class="service-name">Design-Build Services</div><div class="service-desc">Single-source accountability from architectural design through final construction handover.</div></div>
+    <div class="service-card"><div class="service-num">06</div><div class="service-icon">📋</div><div class="service-name">Project Management</div><div class="service-desc">Full-service construction management including scheduling, procurement, and quality control.</div></div>
+  </div>
+</section>
+</div>
+
+<section class="section">
+  <div class="sec-eyebrow">Recent Work</div>
+  <div class="sec-title">Featured <span class="yellow">Projects</span></div>
+  <div class="projects-grid">
+    <div class="project-card"><div class="project-icon">🏢</div><div class="project-type">Commercial · 2024</div><div class="project-name">Metro Business Hub</div><div class="project-desc">12-story mixed-use commercial tower with 48,000 sq ft of office space, ground-floor retail, and underground parking for 200 vehicles.</div></div>
+    <div class="project-card"><div class="project-icon">🏭</div><div class="project-type">Industrial · 2024</div><div class="project-name">PacificView Warehouse Complex</div><div class="project-desc">80,000 sq ft logistics and warehousing facility with climate-controlled storage, loading docks, and advanced fire suppression systems.</div></div>
+    <div class="project-card"><div class="project-icon">🏡</div><div class="project-type">Residential · 2023</div><div class="project-name">Hillcrest Luxury Residences</div><div class="project-desc">24-unit luxury residential development with premium finishes, rooftop terrace, and integrated smart home systems throughout.</div></div>
+    <div class="project-card"><div class="project-icon">🏥</div><div class="project-type">Healthcare · 2023</div><div class="project-name">Northside Medical Center</div><div class="project-desc">Full build-out of 22,000 sq ft medical facility including operating theaters, patient wards, and specialist clinic spaces.</div></div>
+  </div>
+</section>
+
+<div class="services-bg">
+<section class="section">
+  <div class="sec-eyebrow">Why SteelRidge</div>
+  <div class="sec-title">Built on <span class="yellow">Trust</span></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🏆</div><div class="why-title">25 Years Experience</div><div class="why-desc">Decades of proven delivery across residential, commercial, and industrial sectors.</div></div>
+    <div class="why-card"><div class="why-icon">⏱️</div><div class="why-title">On-Time Delivery</div><div class="why-desc">98% of our projects are delivered on or ahead of the agreed schedule.</div></div>
+    <div class="why-card"><div class="why-icon">📄</div><div class="why-title">Fully Licensed</div><div class="why-desc">Licensed, bonded, and insured across all project types and jurisdictions.</div></div>
+    <div class="why-card"><div class="why-icon">💬</div><div class="why-title">Transparent Process</div><div class="why-desc">Weekly progress reports, live project dashboards, and open-book billing.</div></div>
+  </div>
+</section>
+</div>
+
+<div class="cta-section">
+  <div><h2>Ready to<br>Break Ground?</h2><p>Get your free project consultation and detailed quote within 48 hours.</p></div>
+  <a class="cta-btn" href="#">Request Free Quote →</a>
+</div>
+
+<footer>
+  <div><div class="foot-logo">Steel<span>Ridge</span> Builders</div><div style="font-size:11px;color:var(--muted);margin-top:6px">Licensed General Contractor · (555) 800-2200</div></div>
+  <div class="foot-links"><a href="#">Services</a><a href="#">Projects</a><a href="#">About</a><a href="#">Contact</a></div>
+  <div class="foot-copy">© 2025 SteelRidge Builders</div>
+</footer>
+<div class="built-by">Website designed &amp; built by <a href="#">CJ_Dev</a> · Available for your business</div>
+</body>
+</html>
